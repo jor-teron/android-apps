@@ -38,6 +38,13 @@ public class SettingsActivity extends Activity {
     private List<String> resValues = new ArrayList<>();
     private TextView folderView;
     private String folderUri;
+    private CheckBox cloudOn, cloudWifi;
+    private Spinner cloudDel;
+    private EditText cloudCap;
+    private TextView cloudAcct, cloudStatus;
+    private final android.os.Handler h = new android.os.Handler(android.os.Looper.getMainLooper());
+    private final Runnable tick = new Runnable() { @Override public void run() { refreshCloud(); h.postDelayed(this, 2000); } };
+    private static final int[] DEL_DAYS = {0, 1, 7};
 
     @Override
     protected void onCreate(Bundle b) {
@@ -116,6 +123,8 @@ public class SettingsActivity extends Activity {
         def.setOnClickListener(v -> { folderUri = ""; showFolder(); });
         col.addView(def);
 
+        buildCloud(col);
+
         Button batt = Ui.button(this, "Battery optimisation: allow background running", 0xFFBDBDBD);
         batt.setOnClickListener(v -> openBattery());
         col.addView(batt);
@@ -129,6 +138,61 @@ public class SettingsActivity extends Activity {
         sv.addView(col);
         setContentView(sv);
     }
+
+
+    private void buildCloud(LinearLayout col) {
+        col.addView(Ui.text(this, "Cloud upload (Google Drive)", 20, Ui.ACCENT));
+        col.addView(Ui.text(this, "Main mode only. Optional: if anything goes wrong, recording and streaming carry on and the error shows here. "
+                + "Clips go to Drive folder MotionAndroid/<camera>/<date>/.", 13, Ui.DIM));
+        cloudOn = check(col, "Upload clips to Google Drive", CloudUploader.enabled(this));
+        cloudAcct = Ui.text(this, "", 15, Ui.TEXT);
+        col.addView(cloudAcct);
+        Button in = Ui.button(this, "Sign in with Google", 0xFFBDBDBD);
+        in.setOnClickListener(v -> {
+            String err = CloudAuth.startSignIn(this);
+            if (err != null) { CloudUploader.lastError = err; refreshCloud(); }
+        });
+        col.addView(in);
+        Button out = Ui.button(this, "Sign out", 0xFFBDBDBD);
+        out.setOnClickListener(v -> { CloudAuth.signOut(this); h.postDelayed(this::refreshCloud, 800); });
+        col.addView(out);
+        cloudWifi = check(col, "Upload on Wi-Fi only", CloudUploader.wifiOnly(this));
+        col.addView(Ui.text(this, "Delete the phone's copy after a confirmed upload", 14, Ui.DIM));
+        cloudDel = new Spinner(this);
+        List<String> dl = new ArrayList<>();
+        dl.add("Never"); dl.add("After 1 day"); dl.add("After 7 days");
+        cloudDel.setAdapter(adapter(dl));
+        int d = CloudUploader.deleteDays(this);
+        cloudDel.setSelection(d == 1 ? 1 : d == 7 ? 2 : 0);
+        col.addView(cloudDel);
+        cloudCap = field(col, "Drive storage cap, MB (oldest uploaded clips deleted beyond this; 0 = off)",
+                String.valueOf(CloudUploader.capMb(this)), true);
+        cloudStatus = Ui.text(this, "", 13, Ui.DIM);
+        col.addView(cloudStatus);
+        refreshCloud();
+    }
+
+    private CheckBox check(LinearLayout col, String label, boolean v) {
+        CheckBox c = new CheckBox(this);
+        c.setText(label);
+        c.setTextColor(Ui.TEXT);
+        c.setChecked(v);
+        col.addView(c);
+        return c;
+    }
+
+    private void refreshCloud() {
+        try {
+            String a = CloudAuth.account(this);
+            cloudAcct.setText(a == null ? "Not signed in" : "Signed in as " + a);
+            String st = CloudUploader.status(this);
+            if (s.remoteMode()) st = "Remote Cam mode: cloud upload is not used (Main uploads clips it receives).\n" + st;
+            cloudStatus.setText(st);
+        } catch (Throwable t) { cloudStatus.setText("Status unavailable: " + t); }
+    }
+
+    @Override protected void onResume() { super.onResume(); h.post(tick); }
+    @Override protected void onPause() { super.onPause(); h.removeCallbacks(tick); }
 
     private ArrayAdapter<String> adapter(List<String> items) {
         ArrayAdapter<String> a = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, items);
@@ -229,6 +293,17 @@ public class SettingsActivity extends Activity {
     @Override
     protected void onActivityResult(int req, int result, Intent data) {
         super.onActivityResult(req, result, data);
+        if (req == CloudAuth.RC_SIGN_IN) {
+            try {
+                String email = CloudAuth.finishSignIn(data);
+                CloudUploader.lastError = "";
+                CloudUploader.prefs(this).edit().putString("lastError", "").putString("account", email).apply();
+            } catch (Throwable e) {
+                CloudUploader.lastError = e.getMessage();
+            }
+            refreshCloud();
+            return;
+        }
         if (req == PICK_FOLDER && result == RESULT_OK && data != null && data.getData() != null) {
             Uri u = data.getData();
             try {
@@ -273,5 +348,15 @@ public class SettingsActivity extends Activity {
                 .putInt("keepAfterSendMin", keepValue())
                 .putString("folderUri", folderUri)
                 .apply();
+        try {
+            int cap = 0;
+            try { cap = Math.max(0, Integer.parseInt(cloudCap.getText().toString().trim())); } catch (Exception ignored) {}
+            CloudUploader.prefs(this).edit()
+                    .putBoolean("enabled", cloudOn.isChecked())
+                    .putBoolean("wifiOnly", cloudWifi.isChecked())
+                    .putInt("deleteDays", DEL_DAYS[Math.max(0, cloudDel.getSelectedItemPosition())])
+                    .putInt("capMb", cap)
+                    .apply();
+        } catch (Throwable ignored) {}
     }
 }

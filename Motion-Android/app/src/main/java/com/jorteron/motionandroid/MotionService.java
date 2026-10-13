@@ -37,6 +37,7 @@ public class MotionService extends Service {
     public static volatile boolean remoteMode;
     private RemoteCamServer remoteServer;
     private RemotePuller puller;
+    private CloudUploader cloud;
     private Thread sweeper;
     private CameraPipeline pipeline;
     private MjpegServer server;
@@ -103,6 +104,8 @@ public class MotionService extends Service {
         } else {
             puller = new RemotePuller(this);
             puller.start();
+            // v0.4: optional cloud upload, Main mode only; isolated so failures never affect the service.
+            try { cloud = new CloudUploader(this); cloud.start(); } catch (Throwable t) { cloud = null; }
         }
         try {
             server.start();
@@ -151,6 +154,7 @@ public class MotionService extends Service {
         if (pipeline != null) pipeline.stop();
         if (server != null) server.stop();
         if (puller != null) puller.stop();
+        if (cloud != null) try { cloud.stop(); } catch (Throwable ignored) {}
         if (sweeper != null) sweeper.interrupt();
         if (wakeLock != null && wakeLock.isHeld()) wakeLock.release();
         if (wifiLock != null && wifiLock.isHeld()) wifiLock.release();

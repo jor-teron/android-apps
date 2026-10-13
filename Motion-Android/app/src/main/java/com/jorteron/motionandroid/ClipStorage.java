@@ -37,6 +37,8 @@ public final class ClipStorage {
         File finalFile;
         boolean pending;
         boolean saf;
+        /** Camera sub folder for clips received from a Remote Cam; null = this phone's own clip. */
+        String sub;
     }
 
     private final Context ctx;
@@ -70,6 +72,7 @@ public final class ClipStorage {
     public Output createIn(String sub, String name) throws Exception {
         Output o = new Output();
         o.displayName = name;
+        o.sub = sub;
         ContentResolver cr = ctx.getContentResolver();
         if (!treeUri.isEmpty()) {
             Uri tree = Uri.parse(treeUri);
@@ -172,6 +175,15 @@ public final class ClipStorage {
                 cv.put(MediaStore.Video.Media.IS_PENDING, 0);
                 ctx.getContentResolver().update(o.uri, cv, null, null);
             } catch (Exception e) { Log.w(TAG, "unpend", e); }
+        }
+        // v0.4: optional Google Drive upload, Main mode only. Fully isolated; never throws.
+        if (forcedDir == null) {
+            try {
+                String kind = o.file != null ? "file" : o.saf ? "saf" : "media";
+                String ref = o.file != null ? o.file.getAbsolutePath() : String.valueOf(o.uri);
+                String cam = o.sub != null ? o.sub : new SettingsStore(ctx).cameraName();
+                CloudUploader.enqueue(ctx, kind, ref, cam, o.displayName);
+            } catch (Throwable t) { Log.w(TAG, "cloud enqueue", t); }
         }
     }
 

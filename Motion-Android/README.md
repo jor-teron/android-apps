@@ -54,3 +54,10 @@ In VLC, use Media → Open Network Stream → `http://IP:8081/stream`.
 JAVA_HOME=/path/to/jdk17 ./gradlew assembleDebug
 ```
 Java only: AGP 8.5.2, Gradle 8.7, minSdk 26, targetSdk 34, no external libraries.
+
+## v0.4: optional Google Drive upload (Main mode only)
+Settings > "Cloud upload (Google Drive)": enable, sign in once (kept across restarts), Wi-Fi only (default on),
+delete the phone's copy after a confirmed upload (Never / 1 day / 7 days), optional Drive storage cap, status line.
+Clips (own and received from Remote Cams) go to Drive `MotionAndroid/<camera>/<YYYY_MM_DD>/`. Uses the `drive.file`
+scope and Drive REST v3 resumable uploads. Off by default and isolated: failures only show in the status line.
+Needs an Android OAuth client in Google Cloud Console (package `com.jorteron.motionandroid` + signing SHA-1).
