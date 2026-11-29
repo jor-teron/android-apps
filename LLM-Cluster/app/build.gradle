@@ -1,0 +1,69 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.jor.llmcluster'
+    compileSdk 34
+    ndkVersion '28.2.13676358'
+
+    defaultConfig {
+        applicationId "com.jor.llmcluster"
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName "0.1"
+        ndk {
+            abiFilters 'arm64-v8a'
+        }
+        externalNativeBuild {
+            cmake {
+                // Always optimise llama.cpp, even in the debug APK
+                arguments '-DCMAKE_BUILD_TYPE=Release', '-DANDROID_STL=c++_shared'
+                cppFlags '-O3'
+                cFlags '-O3'
+            }
+        }
+    }
+
+    externalNativeBuild {
+        cmake {
+            path 'src/main/cpp/CMakeLists.txt'
+            version '3.31.6'
+        }
+    }
+
+    buildTypes {
+        release { minifyEnabled false }
+        debug { minifyEnabled false }
+    }
+
+    sourceSets {
+        main {
+            // filled by CMake (see src/main/cpp/CMakeLists.txt)
+            jniLibs.srcDirs += ['build/ggml-variants']
+        }
+    }
+
+    packaging {
+        jniLibs {
+            // ggml loads its CPU variant .so files from nativeLibraryDir, so they must be extracted
+            useLegacyPackaging true
+            pickFirsts += ['**/libggml-cpu-*.so']
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+// the CPU-variant copy step runs inside the CMake build, so merge jniLibs after it
+tasks.configureEach { t ->
+    if (t.name == 'mergeDebugJniLibFolders') t.dependsOn 'externalNativeBuildDebug'
+    if (t.name == 'mergeReleaseJniLibFolders') t.dependsOn 'externalNativeBuildRelease'
+}
+
+dependencies {
+}

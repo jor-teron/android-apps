@@ -1,0 +1,32 @@
+# Build outputs
+build/
+**/build/
+**/.cxx/
+*.apk
+*.ap_
+*.aab
+*.so
+
+# Gradle / local
+.gradle/
+local.properties
+
+# Models (downloaded in-app from Hugging Face)
+*.gguf
+
+# Host / JNI test outputs
+tools/hosttest/build/
+tools/hosttest/*.log
+tools/javatest/out/
+tools/javatest/build-pic/
+tools/javatest/*.log
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# OS / signing
+.DS_Store
+*.jks
+*.keystore
