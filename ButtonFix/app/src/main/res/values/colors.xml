@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg_dark">#FF0D0D0F</color>
+    <color name="surface">#B31A1A1E</color>
+    <color name="surface_elevated">#CC242428</color>
+    <color name="accent">#FF5B8CFF</color>
+    <color name="accent_dim">#FF3A5A99</color>
+    <color name="text_primary">#FFF0F0F2</color>
+    <color name="text_secondary">#FFB0B0B8</color>
+    <color name="charging_green">#FF00FF88</color>
+    <color name="discharging_amber">#FFFFB74D</color>
+    <color name="idle_grey">#FF90A4AE</color>
+    <color name="slider_track">#FF333338</color>
+    <color name="danger">#FFEF5350</color>
+    <color name="gradient_start">#FF00E5FF</color>
+    <color name="gradient_mid">#FF00FF88</color>
+    <color name="gradient_end">#FF7C4DFF</color>
+    <color name="about_muted">#FF8A8A92</color>
+</resources>

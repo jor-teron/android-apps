@@ -1,0 +1,384 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_dark">
+
+    <View
+        android:id="@+id/gradientOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:scrollbars="none"
+        android:overScrollMode="never">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:paddingTop="10dp"
+        android:paddingBottom="16dp">
+
+        <!-- Header -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="12dp">
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="ButtonFix"
+                android:textColor="@color/text_primary"
+                android:textSize="22sp"
+                android:textStyle="bold" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="v0.9"
+                android:textColor="@color/text_secondary"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <!-- Battery card: icon, big %, state, then stats list -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_card"
+            android:padding="14dp"
+            android:layout_marginBottom="14dp">
+
+            <ImageView
+                android:id="@+id/chargeIcon"
+                android:layout_width="150dp"
+                android:layout_height="78dp"
+                android:layout_gravity="center_horizontal"
+                android:src="@drawable/ic_battery"
+                android:scaleType="fitCenter"
+                android:contentDescription="Battery" />
+
+            <TextView
+                android:id="@+id/batteryPercent"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:text="—%"
+                android:textColor="@color/accent"
+                android:textSize="44sp"
+                android:textStyle="bold"
+                android:layout_marginTop="4dp" />
+
+            <TextView
+                android:id="@+id/chargeState"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:text="NOT CHARGING"
+                android:textColor="@color/text_primary"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.06" />
+
+            <TextView
+                android:id="@+id/chargeWarning"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text=""
+                android:textColor="#FFFF5252"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:layout_marginTop="6dp"
+                android:visibility="gone" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="#22FFFFFF"
+                android:layout_marginTop="12dp"
+                android:layout_marginBottom="8dp" />
+
+            <TextView android:id="@+id/statRate" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:text="Charge rate: —"
+                android:textColor="@color/text_secondary" android:textSize="13sp"
+                android:layout_marginBottom="4dp" />
+            <TextView android:id="@+id/statCounter" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:text="Charge counter: —"
+                android:textColor="@color/text_secondary" android:textSize="13sp"
+                android:layout_marginBottom="4dp" />
+            <TextView android:id="@+id/statTemp" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:text="Battery temperature: —"
+                android:textColor="@color/text_secondary" android:textSize="13sp" />
+        </LinearLayout>
+
+        <!-- Controls -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_card"
+            android:padding="12dp"
+            android:layout_marginBottom="14dp">
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Controls" android:textColor="@color/text_primary"
+                android:textSize="14sp" android:textStyle="bold" android:layout_marginBottom="6dp" />
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:gravity="center_vertical">
+                <TextView android:layout_width="64dp" android:layout_height="wrap_content"
+                    android:text="Dim" android:textColor="@color/text_secondary" android:textSize="12sp" />
+                <SeekBar android:id="@+id/seekBrightness" android:layout_width="0dp"
+                    android:layout_height="wrap_content" android:layout_weight="1" android:max="255" />
+                <TextView android:id="@+id/brightnessValue" android:layout_width="40dp"
+                    android:layout_height="wrap_content" android:gravity="end"
+                    android:text="50%" android:textColor="@color/text_secondary" android:textSize="11sp" />
+            </LinearLayout>
+            <TextView android:id="@+id/brightnessHint" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:text="@string/perm_brightness_explain"
+                android:textColor="@color/discharging_amber" android:textSize="10sp" android:visibility="gone" />
+            <Button android:id="@+id/btnGrantBrightness" style="@style/Btn.Outline"
+                android:layout_width="wrap_content" android:layout_height="32dp"
+                android:text="Grant brightness permission" android:textSize="11sp"
+                android:visibility="gone" android:minHeight="0dp" android:layout_marginTop="4dp" />
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginTop="6dp">
+                <TextView android:layout_width="64dp" android:layout_height="wrap_content"
+                    android:text="Volume" android:textColor="@color/text_secondary" android:textSize="12sp" />
+                <SeekBar android:id="@+id/seekVolume" android:layout_width="0dp"
+                    android:layout_height="wrap_content" android:layout_weight="1" android:max="15" />
+                <TextView android:id="@+id/volumeValue" android:layout_width="40dp"
+                    android:layout_height="wrap_content" android:gravity="end"
+                    android:text="—" android:textColor="@color/text_secondary" android:textSize="11sp" />
+            </LinearLayout>
+
+            <Button android:id="@+id/btnLock" style="@style/Btn.Outline"
+                android:layout_width="match_parent" android:layout_height="40dp"
+                android:text="Lock screen" android:textSize="13sp" android:layout_marginTop="10dp" />
+            <TextView android:id="@+id/lockHint" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:text="@string/perm_admin_explain"
+                android:textColor="@color/discharging_amber" android:textSize="10sp"
+                android:visibility="gone" android:layout_marginTop="4dp" />
+        </LinearLayout>
+
+        <!-- Wake -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_card"
+            android:padding="12dp"
+            android:layout_marginBottom="14dp">
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Wake" android:textColor="@color/text_primary"
+                android:textSize="14sp" android:textStyle="bold" android:layout_marginBottom="4dp" />
+
+            <Switch android:id="@+id/swShake" style="@style/Toggle"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="Shake to wake" />
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:gravity="center_vertical">
+                <TextView android:layout_width="64dp" android:layout_height="wrap_content"
+                    android:text="Sensitivity" android:textColor="@color/text_secondary" android:textSize="11sp" />
+                <SeekBar android:id="@+id/seekShakeG" android:layout_width="0dp"
+                    android:layout_height="wrap_content" android:layout_weight="1" android:max="40" />
+                <TextView android:id="@+id/shakeGValue" android:layout_width="40dp"
+                    android:layout_height="wrap_content" android:gravity="end"
+                    android:text="2.4G" android:textColor="@color/text_secondary" android:textSize="11sp" />
+            </LinearLayout>
+
+            <Switch android:id="@+id/swProx" style="@style/Toggle"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="Proximity wake" android:layout_marginTop="6dp" />
+
+            <Spinner android:id="@+id/spinnerProxMode"
+                android:layout_width="match_parent" android:layout_height="36dp"
+                android:visibility="gone" android:background="@drawable/bg_btn"
+                android:layout_marginTop="2dp" />
+
+            <LinearLayout android:id="@+id/rowDoubleWindow" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:orientation="horizontal"
+                android:gravity="center_vertical" android:visibility="gone" android:layout_marginTop="4dp">
+                <TextView android:layout_width="64dp" android:layout_height="wrap_content"
+                    android:text="Double ms" android:textColor="@color/text_secondary" android:textSize="11sp" />
+                <SeekBar android:id="@+id/seekDoubleMs" android:layout_width="0dp"
+                    android:layout_height="wrap_content" android:layout_weight="1" android:max="24" />
+                <TextView android:id="@+id/doubleMsValue" android:layout_width="44dp"
+                    android:layout_height="wrap_content" android:gravity="end"
+                    android:text="1600" android:textColor="@color/text_secondary" android:textSize="11sp" />
+            </LinearLayout>
+
+            <View android:layout_width="match_parent" android:layout_height="1dp"
+                android:background="#22FFFFFF" android:layout_marginTop="10dp"
+                android:layout_marginBottom="4dp" />
+
+            <Switch android:id="@+id/swCover" style="@style/Toggle"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="Cover to turn screen off" />
+
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="Cover the top of the screen and hold to turn it off."
+                android:textColor="@color/text_secondary" android:textSize="11sp" />
+
+            <LinearLayout android:id="@+id/rowCoverHold" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:orientation="horizontal"
+                android:gravity="center_vertical" android:visibility="gone" android:layout_marginTop="4dp">
+                <TextView android:layout_width="64dp" android:layout_height="wrap_content"
+                    android:text="Hold" android:textColor="@color/text_secondary" android:textSize="11sp" />
+                <SeekBar android:id="@+id/seekCoverHold" android:layout_width="0dp"
+                    android:layout_height="wrap_content" android:layout_weight="1" android:max="15" />
+                <TextView android:id="@+id/coverHoldValue" android:layout_width="44dp"
+                    android:layout_height="wrap_content" android:gravity="end"
+                    android:text="1.0 s" android:textColor="@color/text_secondary" android:textSize="11sp" />
+            </LinearLayout>
+
+            <TextView android:id="@+id/coverNote" android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Far→near wake modes are off while this is on. Paused during calls and for 3 s after the screen turns on."
+                android:textColor="@color/text_secondary" android:textSize="10sp"
+                android:visibility="gone" android:layout_marginTop="2dp" />
+
+            <TextView android:id="@+id/coverLockHint" android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="To turn the screen off, enable the ButtonFix accessibility service (or Lock's Device Admin)."
+                android:textColor="@color/discharging_amber" android:textSize="10sp"
+                android:visibility="gone" android:layout_marginTop="2dp" />
+        </LinearLayout>
+
+        <!-- Floating Nav -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_card"
+            android:padding="12dp"
+            android:layout_marginBottom="14dp">
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Floating Nav Dot" android:textColor="@color/text_primary"
+                android:textSize="14sp" android:textStyle="bold" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="Tap = Back · Double-tap = Recents. Drag freely; snaps only within ~50dp of an edge."
+                android:textColor="@color/text_secondary" android:textSize="11sp"
+                android:layout_marginTop="2dp" android:layout_marginBottom="4dp" />
+
+            <Switch android:id="@+id/swFloat" style="@style/Toggle"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="Show nav dot" />
+
+            <TextView android:id="@+id/floatHint" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:text="@string/float_overlay_explain"
+                android:textColor="@color/discharging_amber" android:textSize="10sp" android:visibility="gone" />
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginTop="4dp">
+                <TextView android:layout_width="64dp" android:layout_height="wrap_content"
+                    android:text="Size" android:textColor="@color/text_secondary" android:textSize="11sp" />
+                <SeekBar android:id="@+id/seekFloatSize" android:layout_width="0dp"
+                    android:layout_height="wrap_content" android:layout_weight="1" android:max="48" />
+                <TextView android:id="@+id/floatSizeValue" android:layout_width="44dp"
+                    android:layout_height="wrap_content" android:gravity="end"
+                    android:text="40dp" android:textColor="@color/text_secondary" android:textSize="11sp" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:gravity="center_vertical">
+                <TextView android:layout_width="64dp" android:layout_height="wrap_content"
+                    android:text="Opacity" android:textColor="@color/text_secondary" android:textSize="11sp" />
+                <SeekBar android:id="@+id/seekFloatAlpha" android:layout_width="0dp"
+                    android:layout_height="wrap_content" android:layout_weight="1" android:max="80" />
+                <TextView android:id="@+id/floatAlphaValue" android:layout_width="44dp"
+                    android:layout_height="wrap_content" android:gravity="end"
+                    android:text="70%" android:textColor="@color/text_secondary" android:textSize="11sp" />
+            </LinearLayout>
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:layout_marginTop="6dp">
+                <Button android:id="@+id/btnOpenOverlay" style="@style/Btn.Outline"
+                    android:layout_width="0dp" android:layout_height="34dp" android:layout_weight="1"
+                    android:text="Overlay permission" android:textSize="11sp" android:layout_marginEnd="6dp" />
+                <Button android:id="@+id/btnFloatReset" style="@style/Btn.Outline"
+                    android:layout_width="0dp" android:layout_height="34dp" android:layout_weight="1"
+                    android:text="Reset position" android:textSize="11sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Beta: Wave Scroll -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_card"
+            android:padding="12dp"
+            android:layout_marginBottom="14dp">
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Beta · Wave Scroll" android:textColor="@color/charging_green"
+                android:textSize="14sp" android:textStyle="bold" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="Hand-wave vertical scroll via front camera (experimental)."
+                android:textColor="@color/text_secondary" android:textSize="11sp"
+                android:layout_marginTop="2dp" android:layout_marginBottom="4dp" />
+
+            <Switch android:id="@+id/swWave" style="@style/Toggle"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="Wave Scroll" />
+
+            <TextView android:id="@+id/waveHint" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:text="@string/wave_explain"
+                android:textColor="@color/discharging_amber" android:textSize="10sp" android:visibility="gone" />
+
+            <Button android:id="@+id/btnOpenA11y" style="@style/Btn.Outline"
+                android:layout_width="match_parent" android:layout_height="34dp"
+                android:text="Accessibility settings" android:textSize="11sp" android:layout_marginTop="6dp" />
+        </LinearLayout>
+
+        <!-- Device -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:background="@drawable/bg_card"
+            android:padding="12dp" android:layout_marginBottom="14dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Device" android:textColor="@color/text_primary"
+                android:textSize="14sp" android:textStyle="bold" android:layout_marginBottom="4dp" />
+            <TextView android:id="@+id/deviceModel" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:text="Model: —"
+                android:textColor="@color/text_secondary" android:textSize="12sp" />
+            <TextView android:id="@+id/deviceManufacturer" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:text="Manufacturer: —"
+                android:textColor="@color/text_secondary" android:textSize="12sp" />
+            <TextView android:id="@+id/deviceAndroid" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:text="Android: —"
+                android:textColor="@color/text_secondary" android:textSize="12sp" />
+        </LinearLayout>
+
+        <!-- About -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:background="@drawable/bg_card" android:padding="12dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="About" android:textColor="@color/text_primary"
+                android:textSize="14sp" android:textStyle="bold" android:layout_marginBottom="4dp" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="Built for accessibility" android:textColor="@color/about_muted" android:textSize="12sp" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="Credit: Jor Teron" android:textColor="@color/about_muted" android:textSize="12sp" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="Version: 0.9" android:textColor="@color/about_muted" android:textSize="12sp" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="Release: 2026-10-05 - 2026-10-09" android:textColor="@color/about_muted" android:textSize="12sp" />
+        </LinearLayout>
+    </LinearLayout>
+    </ScrollView>
+</FrameLayout>

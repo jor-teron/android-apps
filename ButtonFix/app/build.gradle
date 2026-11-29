@@ -1,0 +1,52 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.buttonfix.app'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.buttonfix.app"
+        minSdk 24
+        targetSdk 34
+        versionCode 9
+        versionName "0.9"
+        vectorDrawables.useSupportLibrary = false
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+        debug {
+            minifyEnabled false
+            shrinkResources false
+        }
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    packaging {
+        resources {
+            excludes += [
+                'META-INF/**',
+                'kotlin/**',
+                '**.kotlin_builtins',
+                'DebugProbesKt.bin'
+            ]
+        }
+    }
+}
+
+dependencies {
+}

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ButtonFix</string>
+    <string name="device_admin_label">ButtonFix Lock</string>
+    <string name="device_admin_description">Allows ButtonFix to lock the screen when you tap Lock.</string>
+    <string name="shake_notification_title">Screen wake</string>
+    <string name="shake_notification_text">Wake sensors active</string>
+    <string name="perm_brightness_explain">Brightness control needs the \"Modify system settings\" permission. Tap Grant to open Settings.</string>
+    <string name="perm_admin_explain">Lock needs Device Admin. Tap Enable, then activate ButtonFix Lock on the next screen.</string>
+    <string name="perm_notif_explain">Wake features need a quiet notification on Android 13+.</string>
+    <string name="a11y_service_label">ButtonFix Wave Scroll</string>
+    <string name="a11y_service_description">Allows ButtonFix to do Back/Recents for the floating nav dot, turn the screen off for Cover to turn screen off, and optional Wave Scroll (hand-wave vertical scrolling). Camera is used only while Wave Scroll is enabled.</string>
+    <string name="wave_explain">Enable ButtonFix Wave Scroll in Settings → Accessibility, grant Camera, then toggle Wave Scroll on.</string>
+    <string name="float_nav_notif_title">ButtonFix Nav Dot</string>
+    <string name="float_nav_notif_text">Floating nav is active — tap Back, double-tap Recents</string>
+    <string name="float_overlay_explain">Floating nav needs "Display over other apps". Tap to open Settings, then enable ButtonFix.</string>
+</resources>
+

@@ -1,0 +1,2 @@
+-keep class com.buttonfix.app.** { *; }
+-dontwarn javax.annotation.**
